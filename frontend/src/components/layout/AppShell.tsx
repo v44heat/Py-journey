@@ -1,0 +1,90 @@
+import {
+  BarChart3,
+  BookOpen,
+  LayoutDashboard,
+  Library,
+  Map,
+  Menu,
+  Moon,
+  RotateCcw,
+  Settings,
+  Sun,
+  Trophy,
+  X,
+} from 'lucide-react'
+import { useState } from 'react'
+import { NavLink, Outlet } from 'react-router-dom'
+import { useTheme } from '@/hooks/useTheme'
+import { cn } from '@/lib/utils'
+
+const nav = [
+  ['/', 'Dashboard', LayoutDashboard],
+  ['/programmes', 'Programmes', Library],
+  ['/roadmap', 'Roadmap', Map],
+  ['/journal', 'Journal', BookOpen],
+  ['/analytics', 'Analytics', BarChart3],
+  ['/revision', 'Revision centre', RotateCcw],
+  ['/achievements', 'Achievements', Trophy],
+  ['/settings', 'Settings', Settings],
+] as const
+
+export function AppShell() {
+  const [open, setOpen] = useState(false)
+  const { dark, toggle } = useTheme()
+  return (
+    <div className="min-h-screen md:grid md:grid-cols-[15rem_1fr] md:grid-rows-1">
+      <aside
+        className={cn(
+          'border-r border-border bg-sidebar p-4 md:sticky md:top-0 md:block md:h-screen',
+          open ? 'block' : 'hidden',
+        )}
+      >
+        <p className="mb-6 font-mono text-lg">PyJourney</p>
+        <nav aria-label="Main" className="space-y-1">
+          {nav.map(([to, label, Icon]) => (
+            <NavLink
+              key={to}
+              to={to}
+              end={to === '/'}
+              onClick={() => setOpen(false)}
+              className={({ isActive }) =>
+                cn(
+                  'flex items-center gap-3 rounded-md px-3 py-2 text-sm',
+                  isActive
+                    ? 'bg-primary text-white'
+                    : 'text-muted hover:bg-card',
+                )
+              }
+            >
+              <Icon size={18} aria-hidden /> {label}
+            </NavLink>
+          ))}
+        </nav>
+      </aside>
+      <div className="min-w-0">
+        <header className="flex items-center justify-between gap-3 border-b border-border px-4 py-3">
+          <button
+            className="md:hidden"
+            aria-label="Toggle navigation"
+            aria-expanded={open}
+            onClick={() => setOpen(!open)}
+          >
+            {open ? <X /> : <Menu />}
+          </button>
+          <span className="text-sm text-muted">
+            Your learning. Your journey. Your progress.
+          </span>
+          <button
+            onClick={toggle}
+            aria-label={dark ? 'Use light theme' : 'Use dark theme'}
+          >
+            {dark ? <Sun size={20} /> : <Moon size={20} />}
+          </button>
+        </header>
+        <main className="mx-auto max-w-5xl p-4 md:p-8">
+          <Outlet />
+        </main>
+      </div>
+    </div>
+  )
+}
