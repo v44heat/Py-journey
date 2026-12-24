@@ -1,0 +1,23 @@
+import { Route, Routes } from 'react-router-dom'
+import { AppShell } from '@/components/layout/AppShell'
+import * as P from '@/pages'
+
+export default function App() {
+  return (
+    <Routes>
+      <Route path="/login" element={<P.Login />} />
+      <Route element={<AppShell />}>
+        <Route index element={<P.Dashboard />} />
+        <Route path="programmes" element={<P.Programmes />} />
+        <Route path="roadmap" element={<P.Roadmap />} />
+        <Route path="roadmap/:day" element={<P.Challenge />} />
+        <Route path="journal" element={<P.Journal />} />
+        <Route path="analytics" element={<P.Analytics />} />
+        <Route path="revision" element={<P.Revision />} />
+        <Route path="achievements" element={<P.Achievements />} />
+        <Route path="settings" element={<P.Settings />} />
+        <Route path="*" element={<P.NotFound />} />
+      </Route>
+    </Routes>
+  )
+}
