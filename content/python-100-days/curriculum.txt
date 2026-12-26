@@ -1,0 +1,110 @@
+# Python foundations|Beginner|variables, data types, operators, input/output, strings and basic calculations
+Build a personal introduction program that collects and displays a user's details.|Create a temperature converter (Celsius, Fahrenheit and Kelvin).
+Build a simple calculator supporting addition, subtraction, multiplication and division.|Create a program that calculates the area and perimeter of different shapes.
+Build an age calculator using the user's birth year.|Create a currency converter using manually defined exchange rates.
+Build a shopping receipt generator with item names, quantities and prices.|Create a salary calculator that calculates gross salary, deductions and net salary.
+Build a BMI calculator with health-category classifications.|Create a program that converts seconds into hours, minutes and seconds.
+Build a username generator from a person's first and last names.|Create a password generator using random letters, numbers and symbols.
+Build a text analyzer that counts characters, words and sentences.|Create a palindrome checker that ignores spaces and capitalization.
+Build a program that calculates the number of days between two dates.|Create a simple electricity bill calculator using different consumption rates.
+Build a student grade calculator with average marks and letter grades.|Create a shopping discount calculator with different discount levels.
+Build a command-line banking simulator with deposit and withdrawal operations.|Create a number guessing game with limited attempts and hints.
+# Conditions, loops and functions|Beginner → Intermediate|if/else, loops, functions, recursion, scope and lambda functions
+Build a rock-paper-scissors game against the computer.|Create a multiplication table generator for any number.
+Build a program that determines whether a number is prime.|Create a program that displays all prime numbers within a given range.
+Build a countdown timer using loops.|Create an ATM simulator with a PIN verification system and a maximum of three attempts.
+Build a calculator using separate functions for each operation.|Create a function that calculates factorials using recursion.
+Build a leap-year detector that handles century years correctly.|Create a Fibonacci sequence generator using both loops and recursion.
+Build a quiz application with multiple-choice questions and scoring.|Create a number statistics calculator that finds minimum, maximum, average and median.
+Build a function that checks password strength.|Create a program that validates email addresses using string operations.
+Build a command-line contact search program using functions.|Create a function-based unit converter for distance, weight and temperature.
+Build a simple text-based adventure game with multiple paths.|Create a program that sorts numbers using bubble sort without using sort().
+Build a command-line employee payroll calculator.|Create a recursive directory-independent file-size calculator using a supplied list of file sizes.
+# Collections, files and error handling|Intermediate|lists, tuples, sets, dictionaries, file handling, JSON, CSV and exception handling
+Build a to-do list application using Python lists.|Create a student management program using dictionaries.
+Build an inventory management system using dictionaries.|Create a program that removes duplicate items from a list while preserving order.
+Build a shopping cart with add, remove, update and checkout features.|Create a word frequency counter using dictionaries.
+Build a contact book that stores names, phone numbers and emails.|Create a program that compares two sets of students to find common and unique students.
+Build a notes application that saves notes to a text file.|Create a program that reads a text file and produces a word-frequency report.
+Build a student records application that saves and loads JSON data.|Create a CSV-based employee records manager.
+Build a program that merges two CSV files and removes duplicate records.|Create a simple expense tracker that saves transactions to a file.
+Build a file organizer that sorts files into folders based on extensions.|Create a file backup utility that copies files and maintains backup versions.
+Build a registration form with input validation and exception handling.|Create a program that detects missing or corrupted values in a CSV file.
+Build a persistent library management system using JSON.|Create a log analyzer that identifies errors, warnings and event frequencies from a log file.
+# Object-oriented programming|Intermediate|classes, objects, constructors, inheritance, encapsulation, polymorphism, abstraction and composition
+Create a Student class with attributes and methods.|Create a BankAccount class supporting deposits and withdrawals.
+Build an employee management system using classes.|Create a Product and ShoppingCart class that work together.
+Create a vehicle class with subclasses for cars and motorcycles.|Build a library system using inheritance for books, magazines and members.
+Create a class that demonstrates encapsulation and controlled access to account balances.|Build a school grading system using multiple interacting classes.
+Create a payment system demonstrating polymorphism with different payment methods.|Build a notification system supporting email, SMS and in-app notifications.
+Create an abstract base class for different geometric shapes.|Build an employee salary system using abstract classes and subclasses.
+Build a hotel room booking system using object composition.|Create a university course registration system with students, lecturers and courses.
+Build a basic banking application with transaction history and multiple accounts.|Create a vehicle rental application with different vehicle categories.
+Build a command-line hospital management system.|Create a school management system with student, teacher, subject and examination records.
+Build a complete object-oriented inventory management application.|Create a mini e-commerce application with products, carts, orders and customers.
+# Algorithms and data structures|Intermediate → Advanced|Big O, searching, sorting, stacks, queues, linked lists, trees, graphs and algorithmic thinking
+Implement linear search and binary search. Compare their performance.|Implement selection sort and insertion sort.
+Implement merge sort.|Implement quicksort and compare it with merge sort.
+Build a stack implementation using a Python list.|Build a queue and a circular queue.
+Implement a singly linked list with insertion and deletion.|Implement a doubly linked list with forward and backward traversal.
+Build a hash table with collision handling.|Create a simple LRU cache using a dictionary and ordered structure.
+Implement a binary search tree.|Implement tree traversal algorithms: inorder, preorder and postorder.
+Implement a graph using an adjacency list.|Implement breadth-first search and depth-first search.
+Build a shortest-path finder using Dijkstra's algorithm.|Implement A* pathfinding on a grid.
+Solve the classic N-Queens problem using backtracking.|Build a Sudoku solver using backtracking.
+Build a mini search engine that indexes words in documents.|Create a recommendation engine that suggests related items based on user preferences.
+# Professional Python development|Advanced|modules, packages, virtual environments, decorators, generators, testing, logging, type hints and CLI tools
+Split your inventory application into reusable Python modules and packages.|Create a reusable Python package for mathematical and statistical calculations.
+Build a command-line task manager using argparse.|Create a command-line password manager interface with secure input handling.
+Build a custom decorator that measures function execution time.|Create a retry decorator that retries failed functions a specified number of times.
+Create a generator that produces Fibonacci numbers indefinitely.|Build a custom iterator for processing large datasets in batches.
+Write unit tests for your calculator using unittest.|Build automated tests for your banking application's transaction operations.
+Build a logging system that records application events and errors.|Create a debugging utility that tracks function calls and execution times.
+Refactor a previous project using Python type hints.|Create a generic data validation utility using reusable functions and classes.
+Build a configuration manager that loads settings from JSON and environment variables.|Create a program that handles command-line arguments, environment settings and configuration files.
+Build a plugin system that dynamically loads trusted Python modules.|Create a context manager for safely managing file operations and resources.
+Package one of your Python applications into an installable package.|Build a professional CLI utility with help menus, subcommands, error handling and automated tests.
+# APIs, networking and web development|Advanced|HTTP, REST APIs, requests, JSON responses, Flask/FastAPI, web scraping, authentication and networking
+Build a program that fetches weather information from a public weather API.|Create a currency exchange application that consumes an exchange-rate API.
+Build a GitHub profile lookup tool using the GitHub API.|Create a program that searches and displays information about public repositories.
+Build a website availability checker that tests HTTP responses.|Create a URL status monitor that records response times and failures.
+Build a web scraper that extracts article titles and links from a permitted website.|Create a scraper that collects product information from a website that explicitly permits scraping.
+Build a REST API using Flask for managing contacts.|Create a REST API using FastAPI for managing student records.
+Build a CRUD API with validation and proper HTTP status codes.|Create API pagination, sorting and filtering functionality.
+Build a user registration and login API with password hashing.|Implement token-based authentication using JWT.
+Create a weather dashboard backend that retrieves and caches API responses.|Build a movie search API client that retrieves information from a legitimate movie data API.
+Build a real-time chat application using WebSockets.|Create a TCP client-server messaging application.
+Build a complete REST API for an inventory management system.|Create an API documentation system using OpenAPI/Swagger through FastAPI.
+# Databases and backend engineering|Advanced|SQLite, PostgreSQL, SQLAlchemy, database design, relationships, transactions, migrations, caching and backend architecture
+Build a student records system using SQLite.|Create a library database application with books, members and borrowing records.
+Connect a Python application to PostgreSQL.|Build a CRUD application that manages employees using PostgreSQL.
+Design a relational database for an e-commerce application.|Implement one-to-many and many-to-many relationships using SQLAlchemy.
+Build an expense tracker with persistent PostgreSQL storage.|Create a financial transaction system that uses database transactions and rollback.
+Build a database migration workflow using Alembic.|Create a database backup and restoration utility for PostgreSQL.
+Build a user authentication system with hashed passwords and secure sessions or tokens.|Implement role-based access control for administrators, staff and ordinary users.
+Build an API that supports database pagination and advanced filtering.|Optimize slow database queries and inspect execution plans using EXPLAIN ANALYZE.
+Create a simple caching system using Python dictionaries and expiration times.|Build a Redis-backed caching layer for an API.
+Build a background job processing system using a task queue.|Create a scheduled reporting application that generates and emails reports.
+Build a complete student management backend with PostgreSQL, authentication and REST endpoints.|Create an automated database testing suite with test fixtures and isolated test data.
+# Data analysis, visualization and machine learning|Advanced|NumPy, Pandas, Matplotlib, statistics, data cleaning, feature engineering, scikit-learn and model evaluation
+Use NumPy to perform matrix operations and statistical calculations.|Create a program that analyzes a numerical dataset using mean, median, variance and standard deviation.
+Use Pandas to load, inspect and manipulate a CSV dataset.|Clean a messy dataset by handling missing values, duplicates and inconsistent formats.
+Analyze supermarket sales data and identify top-performing products.|Create a sales report showing revenue by month, category and location.
+Visualize student performance using Matplotlib.|Create a multi-chart dashboard showing trends and statistical distributions.
+Analyze Kenyan public economic datasets and visualize trends over time.|Build a program that identifies correlations between numerical variables.
+Implement linear regression from scratch using Python and NumPy.|Build a house price prediction model using scikit-learn.
+Build a classification model that predicts whether a student passes or fails using synthetic data.|Evaluate the model using precision, recall, F1-score and a confusion matrix.
+Build a spam email classifier using machine learning.|Create a sentiment analysis model that classifies text as positive, negative or neutral.
+Build a customer segmentation model using K-means clustering.|Create a recommendation system using collaborative filtering.
+Build a complete machine learning pipeline with preprocessing, training and evaluation.|Deploy a trained machine learning model through a FastAPI endpoint.
+# Advanced Python and real-world applications|Advanced → Expert|concurrency, asynchronous programming, security, performance, architecture, deployment and integration
+Build a multithreaded file downloader for publicly accessible files.|Create a multiprocessing application that processes large datasets in parallel.
+Build an asynchronous API client using asyncio and aiohttp.|Create an asynchronous website status checker that monitors multiple URLs concurrently.
+Build a secure file encryption and decryption application using established cryptographic libraries.|Create a file integrity checker using SHA-256 hashing.
+Build a secure password manager using authenticated encryption and a master password.|Create a security audit tool that checks a Python project's dependencies for known vulnerabilities using an appropriate vulnerability database or tool.
+Profile a slow Python application and optimize its execution time.|Build a memory-efficient CSV processor that handles files larger than available RAM.
+Create a desktop application using PySide6 or Tkinter.|Build a desktop system-monitoring application that displays CPU, RAM, disk and network usage.
+Build a Dockerized FastAPI application with PostgreSQL.|Create a CI workflow using GitHub Actions that runs automated tests on every push.
+Build a notification service supporting email and in-app notifications.|Create a background monitoring service with scheduled jobs, logging and failure recovery.
+Build a complete e-commerce backend with authentication, products, carts, orders and PostgreSQL.|Build an analytics dashboard that consumes your e-commerce API and visualizes sales data.
+Build a complete AI-powered application that uses a trained ML model, FastAPI, PostgreSQL and a user interface.|Build and publish a production-ready Python application with documentation, tests, configuration, deployment instructions and a demonstration.
