@@ -22,3 +22,6 @@ In `psql` as the postgres superuser (choose your own password):
 Put that password in both URLs in `backend/.env` (URL-encode characters such as @ or #).
 Then, in `backend`: `pip install -r requirements.txt`, `alembic upgrade head`, `pytest`.
 Tests wipe the _test database.
+
+## Owner account (Phase 03)
+Add JWT_SECRET and COOKIE_SECURE=false to backend/.env (see .env.example), then run `alembic upgrade head` and `python -m app.cli`.

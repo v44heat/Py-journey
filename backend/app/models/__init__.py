@@ -20,6 +20,7 @@ class User(Base):
     email: Mapped[str] = col(String(254), unique=True)
     password_hash: Mapped[str] = col(String(255))
     is_active: Mapped[bool] = col(default=True, server_default="true")
+    token_version: Mapped[int] = col(default=0, server_default="0")
 
 
 class Programme(Base):
