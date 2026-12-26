@@ -2,3 +2,4 @@
 - Phase 01: app shell, routes, themes, FastAPI skeleton.
 - Phase 02: models, initial migration, repository/service layer, error handling, database tests.
 - Phase 03 (in progress): owner CLI and backend authentication.
+- Phase 03 (in progress): frontend sign-in, protected routes, password change.

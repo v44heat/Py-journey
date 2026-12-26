@@ -3,6 +3,7 @@ import {
   BookOpen,
   LayoutDashboard,
   Library,
+  LogOut,
   Map,
   Menu,
   Moon,
@@ -14,6 +15,8 @@ import {
 } from 'lucide-react'
 import { useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
+import { useSignOut } from '@/features/authentication/auth'
+import { api } from '@/lib/api'
 import { useTheme } from '@/hooks/useTheme'
 import { cn } from '@/lib/utils'
 
@@ -31,6 +34,12 @@ const nav = [
 export function AppShell() {
   const [open, setOpen] = useState(false)
   const { dark, toggle } = useTheme()
+  const signOut = useSignOut()
+  const [error, setError] = useState('')
+  const logout = () =>
+    api('/auth/logout', 'POST').then(signOut, () =>
+      setError('Sign-out failed. Try again.'),
+    )
   return (
     <div className="min-h-screen md:grid md:grid-cols-[15rem_1fr] md:grid-rows-1">
       <aside
@@ -60,6 +69,17 @@ export function AppShell() {
             </NavLink>
           ))}
         </nav>
+        <button
+          onClick={logout}
+          className="mt-4 flex items-center gap-3 px-3 py-2 text-sm text-muted"
+        >
+          <LogOut size={18} aria-hidden /> Sign out
+        </button>
+        {error && (
+          <p role="alert" className="px-3 text-sm text-error">
+            {error}
+          </p>
+        )}
       </aside>
       <div className="min-w-0">
         <header className="flex items-center justify-between gap-3 border-b border-border px-4 py-3">

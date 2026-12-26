@@ -1,14 +1,30 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
-import { afterEach, expect, test } from 'vitest'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import App from '../src/App'
 
-afterEach(cleanup)
+afterEach(() => {
+  cleanup()
+  vi.unstubAllGlobals()
+})
+const respond = (status: number) =>
+  vi.stubGlobal(
+    'fetch',
+    async () => new Response('{"username":"owner"}', { status }),
+  )
+beforeEach(() => respond(200))
 const open = (path: string) =>
   render(
-    <MemoryRouter initialEntries={[path]}>
-      <App />
-    </MemoryRouter>,
+    <QueryClientProvider
+      client={
+        new QueryClient({ defaultOptions: { queries: { retry: false } } })
+      }
+    >
+      <MemoryRouter initialEntries={[path]}>
+        <App />
+      </MemoryRouter>
+    </QueryClientProvider>,
   )
 
 test.each([
@@ -22,13 +38,21 @@ test.each([
   ['/revision', 'Revision centre'],
   ['/achievements', 'Achievements'],
   ['/settings', 'Settings'],
-])('%s renders', (path, heading) => {
+])('%s renders', async (path, heading) => {
   open(path)
-  expect(screen.getByRole('heading', { name: heading })).toBeTruthy()
+  expect(await screen.findByRole('heading', { name: heading })).toBeTruthy()
 })
 
-test('theme toggles', () => {
+test('theme toggles', async () => {
   open('/')
-  fireEvent.click(screen.getByLabelText('Use light theme'))
+  fireEvent.click(await screen.findByLabelText('Use light theme'))
   expect(document.documentElement.classList.contains('dark')).toBe(false)
+})
+
+test('signed-out visitors are sent to sign-in', async () => {
+  respond(401)
+  open('/analytics')
+  expect(
+    await screen.findByRole('heading', { name: 'Sign in to PyJourney' }),
+  ).toBeTruthy()
 })
