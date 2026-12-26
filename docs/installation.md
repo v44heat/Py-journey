@@ -25,3 +25,6 @@ Tests wipe the _test database.
 
 ## Owner account (Phase 03)
 Add JWT_SECRET and COOKIE_SECURE=false to backend/.env (see .env.example), then run `alembic upgrade head` and `python -m app.cli`.
+
+## Load the curriculum
+After creating the owner, in backend: `python -m app.seed`
