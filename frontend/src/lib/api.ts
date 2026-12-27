@@ -42,7 +42,11 @@ export async function api<T>(
       res.status,
       typeof detail === 'string'
         ? detail
-        : 'Request failed. Is the backend running?',
+        : Array.isArray(detail)
+          ? detail
+              .map((d) => `${d.loc.slice(1).join('.')}: ${d.msg}`)
+              .join('; ')
+          : 'Request failed. Is the backend running?',
     )
   }
   return (res.status === 204 ? undefined : await res.json()) as T

@@ -3,7 +3,13 @@ from sqlalchemy import select
 from sqlalchemy.orm import selectinload
 
 from app.api.deps import CurrentUser, Db
+from app.api.v1.endpoints.content import out, owned
 from app.models import ChallengeDay, Programme, Stage
+from app.services.content_io import (
+    ProgrammeImport,
+    export_programme,
+    import_programme,
+)
 
 router = APIRouter(prefix="/programmes")
 
@@ -33,25 +39,33 @@ def get_programme(programme_id: int, user: CurrentUser, db: Db) -> dict:
     programme = db.scalar(query)
     if not programme:
         raise LookupError
-    return summary(programme) | {
+    return out(programme) | {
         "stages": [
-            {
-                "id": s.id,
-                "title": f"{s.stage_number}. {s.title}",
+            out(s)
+            | {
                 "days": [
-                    {
-                        "id": d.id,
-                        "day_number": d.day_number,
+                    out(d)
+                    | {
                         "exercises": [
-                            {"id": e.id, "description": e.description}
+                            out(e)
                             for e in sorted(
                                 d.exercises, key=lambda e: e.exercise_number
                             )
-                        ],
+                        ]
                     }
                     for d in sorted(s.days, key=lambda d: d.day_number)
-                ],
+                ]
             }
             for s in programme.stages
         ]
     }
+
+
+@router.post("/import", status_code=201)
+def import_content(body: ProgrammeImport, user: CurrentUser, db: Db) -> dict:
+    return summary(import_programme(db, user.id, body))
+
+
+@router.get("/{programme_id}/export")
+def export_content(programme_id: int, user: CurrentUser, db: Db) -> dict:
+    return export_programme(owned(db, user, Programme, programme_id))
