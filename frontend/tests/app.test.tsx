@@ -56,3 +56,9 @@ test('signed-out visitors are sent to sign-in', async () => {
     await screen.findByRole('heading', { name: 'Sign in to PyJourney' }),
   ).toBeTruthy()
 })
+
+test('new programme form opens', async () => {
+  open('/programmes')
+  fireEvent.click(await screen.findByRole('button', { name: 'New programme' }))
+  expect(screen.getByRole('form', { name: 'New programme' })).toBeTruthy()
+})
