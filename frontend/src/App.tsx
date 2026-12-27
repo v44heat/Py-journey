@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router-dom'
 import { AppShell } from '@/components/layout/AppShell'
 import { Login, RequireAuth, Settings } from '@/features/authentication/auth'
 import { Programmes } from '@/features/programmes'
+import { DayPage, Roadmap, Workspace } from '@/features/progress/pages'
 import * as P from '@/pages'
 
 export default function App() {
@@ -12,8 +13,9 @@ export default function App() {
         <Route element={<AppShell />}>
           <Route index element={<P.Dashboard />} />
           <Route path="programmes" element={<Programmes />} />
-          <Route path="roadmap" element={<P.Roadmap />} />
-          <Route path="roadmap/:day" element={<P.Challenge />} />
+          <Route path="roadmap" element={<Roadmap />} />
+          <Route path="days/:id" element={<DayPage />} />
+          <Route path="days/:dayId/exercises/:id" element={<Workspace />} />
           <Route path="journal" element={<P.Journal />} />
           <Route path="analytics" element={<P.Analytics />} />
           <Route path="revision" element={<P.Revision />} />

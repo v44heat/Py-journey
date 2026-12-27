@@ -6,3 +6,5 @@ Auth (/api/v1/auth): POST login, refresh, logout, password; GET me. Access token
 
 Content (signed in, owner only): POST /programmes, /programmes/{id}/stages, /stages/{id}/days, /days/{id}/exercises. PATCH and DELETE /programmes|stages|days|exercises/{id}. GET /exercises/{id}. Deleting content that has learning history returns 409; archive the programme instead.
 POST /programmes/import and GET /programmes/{id}/export use the same JSON shape as content/. Prerequisite days are not exported yet.
+
+Progress: GET /programmes/{id}/roadmap, GET /days/{id}, GET and PUT /exercises/{id}/progress. Only COMPLETED counts as complete. completed_at is kept for NEEDS_REVISION and cleared if an exercise is reopened.
