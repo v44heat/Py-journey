@@ -32,7 +32,7 @@ test.each([
   ['/', 'Dashboard'],
   ['/programmes', 'Programmes'],
   ['/roadmap', 'Challenge roadmap'],
-  ['/roadmap/7', 'Day 7'],
+  ['/days/7', 'Challenge day'],
   ['/journal', 'Learning journal'],
   ['/analytics', 'Analytics'],
   ['/revision', 'Revision centre'],

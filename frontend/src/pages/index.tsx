@@ -1,5 +1,3 @@
-import { useParams } from 'react-router-dom'
-import { DayGrid } from '@/components/shared/DayGrid'
 import { EmptyState, Page } from '@/components/shared/Page'
 
 const placeholder = (title: string, message: string) => () => (
@@ -8,27 +6,9 @@ const placeholder = (title: string, message: string) => () => (
   </Page>
 )
 
-export const Dashboard = () => (
-  <Page title="Dashboard">
-    <p className="mb-4 text-muted">
-      Placeholder roadmap. Progress is not tracked yet.
-    </p>
-    <DayGrid />
-  </Page>
-)
-export const Roadmap = () => (
-  <Page title="Challenge roadmap">
-    <DayGrid />
-  </Page>
-)
-export const Challenge = () => (
-  <Page title={`Day ${useParams().day}`}>
-    <EmptyState message="Placeholder: this day's exercises arrive in Phase 03." />
-  </Page>
-)
-export const Programmes = placeholder(
-  'Programmes',
-  'your learning programmes will be listed here.',
+export const Dashboard = placeholder(
+  'Dashboard',
+  'statistics arrive in Phase 06. Your progress is on the Roadmap.',
 )
 export const Journal = placeholder(
   'Learning journal',
