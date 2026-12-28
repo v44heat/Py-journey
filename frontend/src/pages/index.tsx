@@ -6,11 +6,6 @@ const placeholder = (title: string, message: string) => () => (
   </Page>
 )
 
-export const Dashboard = placeholder(
-  'Dashboard',
-  'statistics arrive in Phase 06. Your progress is on the Roadmap.',
-)
-export const Analytics = placeholder('Analytics', 'charts arrive in Phase 06.')
 export const Revision = placeholder(
   'Revision centre',
   'exercises to revise arrive in Phase 07.',

@@ -5,6 +5,7 @@ import { Programmes } from '@/features/programmes'
 import { DayPage, Roadmap, Workspace } from '@/features/progress/pages'
 import { Journal } from '@/features/journal'
 import { StudyTimer } from '@/features/timer'
+import { Analytics, Dashboard } from '@/features/analytics'
 import * as P from '@/pages'
 
 export default function App() {
@@ -13,14 +14,14 @@ export default function App() {
       <Route path="/login" element={<Login />} />
       <Route element={<RequireAuth />}>
         <Route element={<AppShell />}>
-          <Route index element={<P.Dashboard />} />
+          <Route index element={<Dashboard />} />
           <Route path="programmes" element={<Programmes />} />
           <Route path="roadmap" element={<Roadmap />} />
           <Route path="days/:id" element={<DayPage />} />
           <Route path="days/:dayId/exercises/:id" element={<Workspace />} />
           <Route path="journal" element={<Journal />} />
           <Route path="timer" element={<StudyTimer />} />
-          <Route path="analytics" element={<P.Analytics />} />
+          <Route path="analytics" element={<Analytics />} />
           <Route path="revision" element={<P.Revision />} />
           <Route path="achievements" element={<P.Achievements />} />
           <Route path="settings" element={<Settings />} />
