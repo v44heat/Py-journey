@@ -3,6 +3,8 @@ import { AppShell } from '@/components/layout/AppShell'
 import { Login, RequireAuth, Settings } from '@/features/authentication/auth'
 import { Programmes } from '@/features/programmes'
 import { DayPage, Roadmap, Workspace } from '@/features/progress/pages'
+import { Journal } from '@/features/journal'
+import { StudyTimer } from '@/features/timer'
 import * as P from '@/pages'
 
 export default function App() {
@@ -16,7 +18,8 @@ export default function App() {
           <Route path="roadmap" element={<Roadmap />} />
           <Route path="days/:id" element={<DayPage />} />
           <Route path="days/:dayId/exercises/:id" element={<Workspace />} />
-          <Route path="journal" element={<P.Journal />} />
+          <Route path="journal" element={<Journal />} />
+          <Route path="timer" element={<StudyTimer />} />
           <Route path="analytics" element={<P.Analytics />} />
           <Route path="revision" element={<P.Revision />} />
           <Route path="achievements" element={<P.Achievements />} />

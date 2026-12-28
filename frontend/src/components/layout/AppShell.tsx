@@ -10,6 +10,7 @@ import {
   RotateCcw,
   Settings,
   Sun,
+  Timer,
   Trophy,
   X,
 } from 'lucide-react'
@@ -25,6 +26,7 @@ const nav = [
   ['/programmes', 'Programmes', Library],
   ['/roadmap', 'Roadmap', Map],
   ['/journal', 'Journal', BookOpen],
+  ['/timer', 'Study timer', Timer],
   ['/analytics', 'Analytics', BarChart3],
   ['/revision', 'Revision centre', RotateCcw],
   ['/achievements', 'Achievements', Trophy],
