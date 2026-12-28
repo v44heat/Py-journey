@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 
-from app.api.v1.endpoints import auth, content, health, programmes, progress
+from app.api.v1.endpoints import auth, content, health, journal, programmes, progress
 
 api_router = APIRouter()
 api_router.include_router(health.router, tags=["health"])
@@ -8,3 +8,4 @@ api_router.include_router(auth.router, tags=["auth"])
 api_router.include_router(programmes.router, tags=["programmes"])
 api_router.include_router(content.router, tags=["content"])
 api_router.include_router(progress.router, tags=["progress"])
+api_router.include_router(journal.router, tags=["journal"])

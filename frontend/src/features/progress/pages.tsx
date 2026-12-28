@@ -25,7 +25,11 @@ type Exercise = {
   concepts: string[]
   acceptance_criteria: string[]
 }
-type Day = Tally & { day_number: number; exercises: Exercise[] }
+type Day = Tally & {
+  programme_id: number
+  day_number: number
+  exercises: Exercise[]
+}
 type Record_ = Record<string, string | number | null>
 
 const statuses = ['NOT_STARTED', 'IN_PROGRESS', 'COMPLETED', 'NEEDS_REVISION']
@@ -296,6 +300,20 @@ export function Workspace() {
             ))}
           </ul>
           <ProgressForm key={id} id={exercise.id} record={progress.data} />
+          <p className="space-x-4 text-sm">
+            <Link
+              to={`/journal?exercise=${id}&programme=${day.data!.programme_id}`}
+              className="underline"
+            >
+              Write about this exercise
+            </Link>
+            <Link
+              to={`/timer?exercise=${id}&programme=${day.data!.programme_id}`}
+              className="underline"
+            >
+              Study this exercise
+            </Link>
+          </p>
           <Link to={`/days/${dayId}`} className="text-sm underline">
             Back to day
           </Link>

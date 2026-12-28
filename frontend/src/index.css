@@ -35,3 +35,11 @@ body {
 :focus-visible {
   @apply outline outline-2 outline-offset-2 outline-accent;
 }
+article :is(ul, ol),
+[aria-label='Preview'] :is(ul, ol) {
+  @apply list-inside list-disc;
+}
+article pre,
+[aria-label='Preview'] pre {
+  @apply overflow-x-auto font-mono text-sm;
+}

@@ -139,6 +139,7 @@ class DailyJournal(Base):
     user_id: Mapped[int] = fk("users.id")
     programme_id: Mapped[int] = fk("programmes.id", "RESTRICT")
     challenge_day_id: Mapped[int | None] = fk("challenge_days.id", "SET NULL")
+    exercise_id: Mapped[int | None] = fk("exercises.id", "SET NULL")
     title: Mapped[str] = col(String(200))
     content: Mapped[str] = col(Text)
     mood: Mapped[str | None] = col(String(30))
