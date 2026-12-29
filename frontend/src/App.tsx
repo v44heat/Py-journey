@@ -6,6 +6,7 @@ import { DayPage, Roadmap, Workspace } from '@/features/progress/pages'
 import { Journal } from '@/features/journal'
 import { StudyTimer } from '@/features/timer'
 import { Analytics, Dashboard } from '@/features/analytics'
+import { Achievements, Revision } from '@/features/milestones'
 import * as P from '@/pages'
 
 export default function App() {
@@ -22,8 +23,8 @@ export default function App() {
           <Route path="journal" element={<Journal />} />
           <Route path="timer" element={<StudyTimer />} />
           <Route path="analytics" element={<Analytics />} />
-          <Route path="revision" element={<P.Revision />} />
-          <Route path="achievements" element={<P.Achievements />} />
+          <Route path="revision" element={<Revision />} />
+          <Route path="achievements" element={<Achievements />} />
           <Route path="settings" element={<Settings />} />
           <Route path="*" element={<P.NotFound />} />
         </Route>
