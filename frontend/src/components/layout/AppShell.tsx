@@ -18,6 +18,7 @@ import { useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
 import { useSignOut } from '@/features/authentication/auth'
 import { api } from '@/lib/api'
+import { MilestoneNotice } from '@/features/milestones'
 import { useTheme } from '@/hooks/useTheme'
 import { cn } from '@/lib/utils'
 
@@ -105,6 +106,7 @@ export function AppShell() {
         </header>
         <main className="mx-auto max-w-5xl p-4 md:p-8">
           <Outlet />
+          <MilestoneNotice />
         </main>
       </div>
     </div>

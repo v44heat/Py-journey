@@ -196,3 +196,13 @@ class GitHubConnection(Base):
     github_username: Mapped[str] = col(String(39))
     encrypted_access_token: Mapped[str | None] = col(Text)
     connection_status: Mapped[str] = col(String(20))
+
+
+class RevisionEntry(Base):
+    """Append-only history of revision notes."""
+
+    __tablename__ = "revision_entries"
+    user_id: Mapped[int] = fk("users.id")
+    exercise_id: Mapped[int] = fk("exercises.id", "RESTRICT")
+    note: Mapped[str] = col(Text)
+    outcome: Mapped[str] = col(String(20))

@@ -9,3 +9,4 @@
 - Phase 04: roadmap, day pages, exercise workspace, progress calculations.
 - Phase 05: journal with Markdown, search and tags; study timer and session history.
 - Phase 06: dashboard, analytics charts, heatmap and streaks from real records.
+- Phase 07: achievements, notifications, revision centre and history.

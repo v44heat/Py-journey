@@ -6,6 +6,7 @@ from app.api.v1.endpoints import (
     content,
     health,
     journal,
+    milestones,
     programmes,
     progress,
 )
@@ -18,3 +19,4 @@ api_router.include_router(content.router, tags=["content"])
 api_router.include_router(progress.router, tags=["progress"])
 api_router.include_router(journal.router, tags=["journal"])
 api_router.include_router(analytics.router, tags=["analytics"])
+api_router.include_router(milestones.router, tags=["milestones"])

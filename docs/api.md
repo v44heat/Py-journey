@@ -10,3 +10,4 @@ POST /programmes/import and GET /programmes/{id}/export use the same JSON shape 
 Progress: GET /programmes/{id}/roadmap, GET /days/{id}, GET and PUT /exercises/{id}/progress. Only COMPLETED counts as complete. completed_at is kept for NEEDS_REVISION and cleared if an exercise is reopened.
 Journal: GET/POST /journal, PUT/DELETE /journal/{id}. Sessions: GET/POST /study-sessions. Date filters use UTC days.
 GET /programmes/{id}/analytics?tz=Area/City. A learning day has a completion or a saved focus session.
+GET /achievements, POST /achievements/check, GET /revision, POST /revision/{exercise_id}.
