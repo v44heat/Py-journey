@@ -206,3 +206,12 @@ class RevisionEntry(Base):
     exercise_id: Mapped[int] = fk("exercises.id", "RESTRICT")
     note: Mapped[str] = col(Text)
     outcome: Mapped[str] = col(String(20))
+
+
+class SyncOperation(Base):
+    """Offline operations already applied, so a resend changes nothing."""
+
+    __tablename__ = "sync_operations"
+    __table_args__ = (Unique("user_id", "operation_id"),)
+    user_id: Mapped[int] = fk("users.id")
+    operation_id: Mapped[str] = col(String(36))

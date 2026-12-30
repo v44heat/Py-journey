@@ -1,5 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
+import { SyncStatus } from '@/components/layout/SyncStatus'
 
 type InstallEvent = Event & { prompt: () => Promise<void> }
 
@@ -28,10 +29,11 @@ export function AppStatus() {
   }, [client])
   return (
     <>
+      <SyncStatus />
       {!online && (
         <p role="status" className="bg-warning/20 px-4 py-2 text-sm">
-          You’re offline. Pages you’ve opened before are readable; changes can’t
-          be saved yet.
+          You’re offline. Pages you’ve opened are readable. Progress and new
+          journal entries sync later.
         </p>
       )}
       {install && (

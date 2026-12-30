@@ -3,7 +3,8 @@ import { useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { EmptyState, Page } from '@/components/shared/Page'
 import { Button } from '@/components/ui/button'
-import { api } from '@/lib/api'
+import { api, ApiError } from '@/lib/api'
+import { enqueue } from '@/offline/queue'
 
 type Tally = { total: number; completed: number; percent: number }
 type RoadDay = Tally & {
@@ -165,8 +166,16 @@ const links = [
 function ProgressForm({ id, record }: { id: number; record: Record_ }) {
   const client = useQueryClient()
   const save = useMutation({
-    mutationFn: (body: Record_) =>
-      api(`/exercises/${id}/progress`, 'PUT', body),
+    mutationFn: async (body: Record_) => {
+      try {
+        await api(`/exercises/${id}/progress`, 'PUT', body)
+        return 'saved'
+      } catch (error) {
+        if (!(error instanceof ApiError && error.status === 0)) throw error
+        await enqueue('progress', id, body)
+        return 'queued'
+      }
+    },
     onSuccess: () => client.invalidateQueries(),
   })
   const submit = (event: FormEvent<HTMLFormElement>) => {
@@ -259,7 +268,9 @@ function ProgressForm({ id, record }: { id: number; record: Record_ }) {
       )}
       {save.isSuccess && (
         <p role="status" className="text-success">
-          Progress saved.
+          {save.data === 'queued'
+            ? 'Saved on this device. It will sync later.'
+            : 'Progress saved.'}
         </p>
       )}
       <Button type="submit" disabled={save.isPending}>

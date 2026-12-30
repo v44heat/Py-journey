@@ -4,7 +4,8 @@ import { useSearchParams } from 'react-router-dom'
 import Markdown from 'react-markdown'
 import { EmptyState, Page } from '@/components/shared/Page'
 import { Button } from '@/components/ui/button'
-import { api } from '@/lib/api'
+import { api, ApiError } from '@/lib/api'
+import { enqueue } from '@/offline/queue'
 
 export const input =
   'mt-1 w-full rounded-md border border-border bg-card px-3 py-2'
@@ -49,8 +50,17 @@ export function Journal() {
     queryFn: () => api<Entry[]>(`/journal?${query}`),
   })
   const change = useMutation({
-    mutationFn: ([path, method, body]: [string, string, object?]) =>
-      api(path, method, body),
+    mutationFn: async ([path, method, body]: [string, string, object?]) => {
+      try {
+        await api(path, method, body)
+      } catch (error) {
+        // Only new entries are drafted offline; edits and deletes need a connection.
+        const draftable =
+          method === 'POST' && error instanceof ApiError && error.status === 0
+        if (!draftable) throw error
+        await enqueue('journal', null, body as Record<string, unknown>)
+      }
+    },
     onSuccess: () => {
       setEditing(null)
       return client.invalidateQueries({ queryKey: ['journal'] })
