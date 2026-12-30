@@ -8,7 +8,11 @@ import App from './App'
 import './index.css'
 
 const client = new QueryClient({
-  defaultOptions: { queries: { retry: false } },
+  // 'always': let api() answer from the offline copy instead of pausing
+  defaultOptions: {
+    queries: { retry: false, networkMode: 'always' },
+    mutations: { networkMode: 'always' },
+  },
 })
 
 createRoot(document.getElementById('root')!).render(

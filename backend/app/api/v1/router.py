@@ -9,6 +9,7 @@ from app.api.v1.endpoints import (
     milestones,
     programmes,
     progress,
+    sync,
 )
 
 api_router = APIRouter()
@@ -20,3 +21,4 @@ api_router.include_router(progress.router, tags=["progress"])
 api_router.include_router(journal.router, tags=["journal"])
 api_router.include_router(analytics.router, tags=["analytics"])
 api_router.include_router(milestones.router, tags=["milestones"])
+api_router.include_router(sync.router, tags=["sync"])
