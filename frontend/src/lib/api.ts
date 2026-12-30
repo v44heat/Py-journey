@@ -1,3 +1,5 @@
+import { forgetAll, recall, remember } from '@/offline/cache'
+
 // The access token lives in memory only; the refresh token is an HttpOnly cookie.
 let token = ''
 
@@ -20,9 +22,37 @@ const send = (path: string, method: string, body?: unknown) =>
     body: body ? JSON.stringify(body) : undefined,
   })
 
+const offline = () => new ApiError(0, 'You’re offline. Nothing was saved.')
+
 export async function api<T>(
   path: string,
   method = 'GET',
+  body?: unknown,
+): Promise<T> {
+  try {
+    const data = await request<T>(path, method, body)
+    if (method === 'GET') await remember(path, data)
+    return data
+  } catch (error) {
+    // fetch rejects with TypeError when the network is unreachable
+    const unreachable =
+      error instanceof TypeError ||
+      (error instanceof ApiError && [502, 503, 504].includes(error.status))
+    if (!unreachable) {
+      if (error instanceof ApiError && error.status === 401) await forgetAll()
+      throw error
+    }
+    if (method !== 'GET') throw offline()
+    const saved = await recall<T>(path)
+    if (saved === undefined)
+      throw new ApiError(0, 'Not available offline. Open it once while online.')
+    return saved
+  }
+}
+
+async function request<T>(
+  path: string,
+  method: string,
   body?: unknown,
 ): Promise<T> {
   let res = await send(path, method, body)
@@ -59,4 +89,5 @@ export async function login(body: { username: string; password: string }) {
 
 export const clearToken = () => {
   token = ''
+  void forgetAll()
 }

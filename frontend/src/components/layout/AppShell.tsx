@@ -19,6 +19,7 @@ import { NavLink, Outlet } from 'react-router-dom'
 import { useSignOut } from '@/features/authentication/auth'
 import { api } from '@/lib/api'
 import { MilestoneNotice } from '@/features/milestones'
+import { AppStatus } from '@/components/layout/AppStatus'
 import { useTheme } from '@/hooks/useTheme'
 import { cn } from '@/lib/utils'
 
@@ -104,6 +105,7 @@ export function AppShell() {
             {dark ? <Sun size={20} /> : <Moon size={20} />}
           </button>
         </header>
+        <AppStatus />
         <main className="mx-auto max-w-5xl p-4 md:p-8">
           <Outlet />
           <MilestoneNotice />
