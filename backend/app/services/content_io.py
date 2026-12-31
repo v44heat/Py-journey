@@ -19,7 +19,11 @@ class ProgrammeImport(ProgrammeCreate):
 
 
 def import_programme(
-    db: Session, owner_id: int, data: ProgrammeImport, status: str = "DRAFT"
+    db: Session,
+    owner_id: int,
+    data: ProgrammeImport,
+    status: str = "DRAFT",
+    commit: bool = True,
 ) -> Programme:
     """One transaction: either everything is saved or nothing is."""
     programme = Programme(
@@ -42,7 +46,8 @@ def import_programme(
             total += len(d.exercises)
             db.add(day)
     programme.total_exercises = total
-    db.commit()
+    if commit:
+        db.commit()
     return programme
 
 

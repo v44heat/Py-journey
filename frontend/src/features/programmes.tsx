@@ -208,6 +208,17 @@ export function Programmes() {
             >
               Export JSON
             </button>
+            <button
+              className="ml-3 text-sm text-accent underline"
+              onClick={() =>
+                api(`/programmes/${p.id}/duplicate`, 'POST').then(
+                  () => client.invalidateQueries(),
+                  (e: Error) => setProblem(`Duplicate failed. ${e.message}`),
+                )
+              }
+            >
+              Duplicate
+            </button>
             <Stages id={p.id} />
           </section>
         ))}

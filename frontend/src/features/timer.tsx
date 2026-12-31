@@ -86,6 +86,24 @@ export function StudyTimer() {
   const left = timer
     ? Math.ceil((timer.minutes * 60_000 - elapsed(timer, now)) / 1000)
     : minutes * 60
+  const prefs = useQuery({
+    queryKey: ['settings'],
+    queryFn: () => api<{ notifications_enabled: boolean }>('/settings'),
+  })
+  const notify = !!prefs.data?.notifications_enabled
+  const finished = !!timer && left === 0
+  useEffect(() => {
+    if (
+      finished &&
+      notify &&
+      'Notification' in window &&
+      Notification.permission === 'granted'
+    )
+      new Notification('PyJourney', {
+        body: 'Your timer has finished.',
+        tag: 'study-timer',
+      })
+  }, [finished, notify])
   const start = () => {
     save.reset()
     const at = Date.now()
