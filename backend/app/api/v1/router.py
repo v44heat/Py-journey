@@ -4,6 +4,7 @@ from app.api.v1.endpoints import (
     analytics,
     auth,
     content,
+    data,
     health,
     journal,
     milestones,
@@ -22,3 +23,4 @@ api_router.include_router(journal.router, tags=["journal"])
 api_router.include_router(analytics.router, tags=["analytics"])
 api_router.include_router(milestones.router, tags=["milestones"])
 api_router.include_router(sync.router, tags=["sync"])
+api_router.include_router(data.router, tags=["data"])

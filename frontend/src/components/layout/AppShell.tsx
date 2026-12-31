@@ -8,6 +8,7 @@ import {
   Menu,
   Moon,
   RotateCcw,
+  Search as SearchIcon,
   Settings,
   Sun,
   Timer,
@@ -20,6 +21,7 @@ import { useSignOut } from '@/features/authentication/auth'
 import { api } from '@/lib/api'
 import { MilestoneNotice } from '@/features/milestones'
 import { AppStatus } from '@/components/layout/AppStatus'
+import { Shortcuts } from '@/features/tools'
 import { useTheme } from '@/hooks/useTheme'
 import { cn } from '@/lib/utils'
 
@@ -29,6 +31,7 @@ const nav = [
   ['/roadmap', 'Roadmap', Map],
   ['/journal', 'Journal', BookOpen],
   ['/timer', 'Study timer', Timer],
+  ['/search', 'Search', SearchIcon],
   ['/analytics', 'Analytics', BarChart3],
   ['/revision', 'Revision centre', RotateCcw],
   ['/achievements', 'Achievements', Trophy],
@@ -46,6 +49,12 @@ export function AppShell() {
     )
   return (
     <div className="min-h-screen md:grid md:grid-cols-[15rem_1fr] md:grid-rows-1">
+      <a
+        href="#content"
+        className="sr-only focus:not-sr-only focus:absolute focus:z-20 focus:bg-card focus:p-2"
+      >
+        Skip to content
+      </a>
       <aside
         className={cn(
           'border-r border-border bg-sidebar p-4 md:sticky md:top-0 md:block md:h-screen',
@@ -73,6 +82,7 @@ export function AppShell() {
             </NavLink>
           ))}
         </nav>
+        <Shortcuts />
         <button
           onClick={logout}
           className="mt-4 flex items-center gap-3 px-3 py-2 text-sm text-muted"
@@ -106,7 +116,11 @@ export function AppShell() {
           </button>
         </header>
         <AppStatus />
-        <main className="mx-auto max-w-5xl p-4 md:p-8">
+        <main
+          id="content"
+          tabIndex={-1}
+          className="mx-auto max-w-5xl p-4 md:p-8"
+        >
           <Outlet />
           <MilestoneNotice />
         </main>

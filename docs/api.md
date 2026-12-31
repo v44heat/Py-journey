@@ -11,3 +11,4 @@ Progress: GET /programmes/{id}/roadmap, GET /days/{id}, GET and PUT /exercises/{
 Journal: GET/POST /journal, PUT/DELETE /journal/{id}. Sessions: GET/POST /study-sessions. Date filters use UTC days.
 GET /programmes/{id}/analytics?tz=Area/City. A learning day has a completion or a saved focus session.
 GET /achievements, POST /achievements/check, GET /revision, POST /revision/{exercise_id}.
+GET /search, POST /programmes/{id}/duplicate, GET /backup, POST /restore, GET and PUT /settings.

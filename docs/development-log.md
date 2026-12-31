@@ -12,3 +12,4 @@
 - Phase 07: achievements, notifications, revision centre and history.
 - Phase 08 (part 1): installable app, offline app shell and offline reading.
 - Phase 08 (part 2): offline progress and journal drafts, sync queue, conflict handling.
+- Phase 09: search and filters, duplication, backup/restore, CSV export, notification preference, shortcuts.

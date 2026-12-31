@@ -6,6 +6,7 @@ import { Navigate, Outlet, useNavigate } from 'react-router-dom'
 import { z } from 'zod'
 import { Page } from '@/components/shared/Page'
 import { Button } from '@/components/ui/button'
+import { DataSettings } from '@/features/tools'
 import { api, ApiError, clearToken, login } from '@/lib/api'
 
 const input = 'mt-1 w-full rounded-md border border-border bg-card px-3 py-2'
@@ -172,6 +173,7 @@ export function Settings() {
           Change password
         </Button>
       </form>
+      <DataSettings />
     </Page>
   )
 }
