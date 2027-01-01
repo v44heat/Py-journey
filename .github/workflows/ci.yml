@@ -1,0 +1,30 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_USER: ci, POSTGRES_PASSWORD: ci, POSTGRES_DB: pyjourney_test }
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql+psycopg://ci:ci@localhost:5432/pyjourney_test
+      TEST_DATABASE_URL: postgresql+psycopg://ci:ci@localhost:5432/pyjourney_test
+      JWT_SECRET: ci-only-secret-0123456789abcdef0123456789
+      COOKIE_SECURE: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: pip install -r requirements.txt && ruff check . && ruff format --check . && pytest
+        working-directory: backend
+      - run: npm ci && npm run lint && npm test && npm run build && npx playwright install --with-deps chromium
+        working-directory: frontend
+      - name: End-to-end
+        run: |
+          (cd backend && alembic upgrade head && python -c "from app.db.session import SessionLocal; from app.cli import create_owner; from app.seed import seed; db = SessionLocal(); seed(db, create_owner(db, 'owner', 'o@example.com', 'e2e-password-123').id)")
+          cd frontend && npx playwright test
