@@ -28,6 +28,9 @@ export default defineConfig({
     }),
   ],
   resolve: { alias: { '@': path.resolve(__dirname, 'src') } },
+  build: {
+    rollupOptions: { output: { manualChunks: { charts: ['recharts'], markdown: ['react-markdown'] } } },
+  },
   server: { proxy: { '/api': 'http://127.0.0.1:8000' } },
-  test: { environment: 'jsdom' },
+  test: { environment: 'jsdom', include: ['tests/**/*.test.{ts,tsx}'] },
 })

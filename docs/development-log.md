@@ -13,3 +13,4 @@
 - Phase 08 (part 1): installable app, offline app shell and offline reading.
 - Phase 08 (part 2): offline progress and journal drafts, sync queue, conflict handling.
 - Phase 09: search and filters, duplication, backup/restore, CSV export, notification preference, shortcuts.
+- Phase 10: end-to-end test, error boundary, production settings, CI, deployment notes.

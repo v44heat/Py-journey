@@ -90,8 +90,14 @@ function Stats({ data }: { data: Data }) {
     ['Completed', `${p.completed} of ${p.total} (${p.percent}%)`],
     ['In progress', p.in_progress],
     ['Needs revision', p.needs_revision],
-    ['Current streak', `${data.current_streak} days`],
-    ['Longest streak', `${data.longest_streak} days`],
+    [
+      'Current streak',
+      `${data.current_streak} ${data.current_streak === 1 ? 'day' : 'days'}`,
+    ],
+    [
+      'Longest streak',
+      `${data.longest_streak} ${data.longest_streak === 1 ? 'day' : 'days'}`,
+    ],
     ['Focus hours', (data.focus_minutes / 60).toFixed(1)],
   ]
   return (
@@ -140,6 +146,7 @@ function Chart({
               key={key}
               dataKey={key}
               name={label}
+              isAnimationActive={false}
               fill={`rgb(var(--${i ? 'accent' : 'primary'}))`}
             />
           ))}

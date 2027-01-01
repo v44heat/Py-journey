@@ -1,4 +1,4 @@
-# Installation (Node 20+, Python 3.12+)
+# Installation (Node 22.22.2+ or 24.15+, Python 3.12+)
 Frontend: `cd frontend && npm install && npm run dev` (http://localhost:5173)
 
 Backend:
